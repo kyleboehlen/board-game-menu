@@ -230,6 +230,9 @@
             <label for="weight">Weight</label>
             <select id="weight">
                 <option value="">Any</option>
+                <option value="Easy">Light</option>
+                <option value="Medium">Medium</option>
+                <option value="Heavy">Heavy</option>
             </select>
         </div>
 
@@ -408,7 +411,7 @@
         },
         {
             name: "Dice Throne: Duel",
-            playerCount: "2+",
+            playerCount: "2-6",
             weight: "Medium",
             mechanics: "Dice Throwing, Combat, Deck Building",
             theme: "High Fantasy",
@@ -416,8 +419,8 @@
         },
         {
             name: "Dictator for Life",
-            playerCount: "4-6",
-            weight: "??",
+            playerCount: "3-6",
+            weight: "Medium",
             mechanics: "Card Game",
             theme: "Roman Generals",
             owned: "✅"
@@ -792,7 +795,6 @@
 
     function populateFilters() {
         const playerCountSelect = document.getElementById('playerCount');
-        const weightSelect = document.getElementById('weight');
 
         // Populate player count options
         for (let i = 1; i <= 16; i++) {
@@ -801,16 +803,6 @@
             option.textContent = i + (i === 1 ? ' Player' : ' Players');
             playerCountSelect.appendChild(option);
         }
-
-        // Populate weight options
-        weightHierarchy.forEach(weight => {
-            if (gameData.some(game => game.weight === weight)) {
-                const option = document.createElement('option');
-                option.value = weight;
-                option.textContent = weight;
-                weightSelect.appendChild(option);
-            }
-        });
     }
 
     function createGameCard(game) {
@@ -908,8 +900,8 @@
                 return false;
             }
 
-            // Weight filter
-            if (weightFilter && game.weight !== weightFilter) {
+            // Weight filter (in-between weights like "Easy/Medium" match both groups)
+            if (weightFilter && !game.weight.includes(weightFilter)) {
                 return false;
             }
 
